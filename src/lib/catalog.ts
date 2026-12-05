@@ -26,7 +26,7 @@ export interface CatalogQuery {
   page: number;
 }
 
-type RawParams = Record<string, string | string[] | undefined>;
+export type RawParams = Record<string, string | string[] | undefined>;
 
 export function getParamValue(params: RawParams, key: string) {
   const value = params[key];
@@ -159,6 +159,43 @@ export function paginateCatalog(products: Product[], page: number) {
     totalPages,
     start,
     end: Math.min(start + CATALOG_PAGE_SIZE, products.length),
+  };
+}
+
+export interface CatalogPageData {
+  query: CatalogQuery;
+  params: RawParams;
+  queryString: string;
+  filtered: Product[];
+  items: Product[];
+  currentPage: number;
+  totalPages: number;
+  start: number;
+  end: number;
+}
+
+export function getCatalogPageData(
+  products: Product[],
+  params: RawParams,
+  queryString = "",
+): CatalogPageData {
+  const query = parseCatalogQuery(params);
+  const filtered = sortCatalog(filterCatalog(products, query), query.sort);
+  const { items, currentPage, totalPages, start, end } = paginateCatalog(
+    filtered,
+    query.page,
+  );
+
+  return {
+    query,
+    params,
+    queryString,
+    filtered,
+    items,
+    currentPage,
+    totalPages,
+    start,
+    end,
   };
 }
 

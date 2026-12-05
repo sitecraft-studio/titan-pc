@@ -4,7 +4,9 @@ export const siteConfig = {
   legalName: "PLAYZONE SPb",
   description:
     "Игровые компьютеры и комплектующие в Санкт-Петербурге. Собственная сборка, тестирование 48 часов, гарантия 3 года и доставка по всей России.",
-  url: "https://playzonespb.ru",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://sitecraft-studio.github.io/titan-pc",
   phone: "+7 (812) 555-40-90",
   phoneHref: "tel:+78125554090",
   email: "hello@playzonespb.ru",
@@ -19,6 +21,11 @@ export const siteConfig = {
   buildTime: "24 часа",
   maxInstallmentMonths: 24,
 } as const;
+
+export function absoluteUrl(path = "") {
+  if (!path) return siteConfig.url;
+  return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 export const mainNav = [
   { title: "Каталог", href: "/catalog" },

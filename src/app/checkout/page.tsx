@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Оформление заказа",
   description:
     "Оформите заказ в PLAYZONE SPb: доставка по Санкт-Петербургу и России, оплата картой, наличными или в рассрочку 0%.",
   alternates: {
-    canonical: "/checkout",
+    canonical: absoluteUrl("/checkout"),
   },
   robots: {
     index: false,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Оформление заказа — ${siteConfig.legalName}`,
     description: "Доставка, оплата и подтверждение заказа.",
-    url: "/checkout",
+    url: absoluteUrl("/checkout"),
   },
 };
 

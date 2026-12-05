@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
@@ -14,6 +14,7 @@ import type { Product } from "@/lib/product-types";
 interface CatalogFiltersProps {
   products: Product[];
   bounds: { min: number; max: number };
+  queryString: string;
   onNavigate?: () => void;
 }
 
@@ -131,10 +132,15 @@ function parseList(value: string | null) {
   return value ? value.split(",").filter(Boolean) : [];
 }
 
-export function CatalogFilters({ products, bounds, onNavigate }: CatalogFiltersProps) {
+export function CatalogFilters({
+  products,
+  bounds,
+  queryString,
+  onNavigate,
+}: CatalogFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
+  const params = useMemo(() => new URLSearchParams(queryString), [queryString]);
 
   const categoryParam = params.get("category");
   const category = isCategorySlug(categoryParam) ? categoryParam : null;

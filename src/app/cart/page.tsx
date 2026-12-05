@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CartContent } from "@/components/cart/cart-content";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Корзина",
   description:
     "Ваша корзина в PLAYZONE SPb. Проверьте состав заказа, примените промокод и оформите доставку по Санкт-Петербургу и России.",
   alternates: {
-    canonical: "/cart",
+    canonical: absoluteUrl("/cart"),
   },
   robots: {
     index: false,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Корзина — ${siteConfig.legalName}`,
     description: "Проверьте состав заказа и оформите доставку.",
-    url: "/cart",
+    url: absoluteUrl("/cart"),
   },
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo } from "react";
 import { ArrowRight, Cpu, ShieldCheck, Sparkles, Wand2 } from "lucide-react";
 import { toast } from "sonner";
@@ -213,10 +214,10 @@ export function BuilderClient() {
               Инженер поможет подобрать комплектующие под бюджет и задачи.
             </p>
             <Button asChild variant="secondary" size="sm" className="mt-3 w-full">
-              <a href="/#contacts">
+              <Link href="/#contacts">
                 Написать нам
                 <ArrowRight className="size-3.5" />
-              </a>
+              </Link>
             </Button>
           </div>
         </aside>

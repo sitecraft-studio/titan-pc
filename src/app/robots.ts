@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/cart", "/checkout", "/api/"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    host: new URL(siteConfig.url).origin,
   };
 }

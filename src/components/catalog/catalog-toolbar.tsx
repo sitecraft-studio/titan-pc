@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,14 +28,21 @@ interface CatalogToolbarProps {
   bounds: { min: number; max: number };
   total: number;
   shown: number;
+  queryString: string;
 }
 
 const specKeys = ["socket", "memory", "form", "length", "capacity", "wattage"];
 
-export function CatalogToolbar({ products, bounds, total, shown }: CatalogToolbarProps) {
+export function CatalogToolbar({
+  products,
+  bounds,
+  total,
+  shown,
+  queryString,
+}: CatalogToolbarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
+  const params = useMemo(() => new URLSearchParams(queryString), [queryString]);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const sort = params.get("sort") ?? "popular";
@@ -121,6 +128,7 @@ export function CatalogToolbar({ products, bounds, total, shown }: CatalogToolba
               <CatalogFilters
                 products={products}
                 bounds={bounds}
+                queryString={queryString}
                 onNavigate={() => setFiltersOpen(false)}
               />
             </div>

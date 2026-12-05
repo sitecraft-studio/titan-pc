@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import { Check, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { BuilderClient } from "@/components/builder/builder-client";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Конфигуратор игрового ПК",
   description:
     "Соберите игровой компьютер онлайн: 8 шагов, автоматическая проверка совместимости, расчёт мощности БП и готовые пресеты под 1440p и 4K. Сборка и тесты — в подарок.",
   alternates: {
-    canonical: "/builder",
+    canonical: absoluteUrl("/builder"),
   },
   openGraph: {
     title: `Конфигуратор ПК — ${siteConfig.legalName}`,
     description:
       "Выберите комплектующие с проверкой совместимости и добавьте сборку в корзину.",
-    url: "/builder",
+    url: absoluteUrl("/builder"),
   },
 };
 

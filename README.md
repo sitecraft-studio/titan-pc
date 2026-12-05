@@ -3,6 +3,8 @@
 Премиальный интернет-магазин игровых компьютеров и комплектующих в Санкт-Петербурге.
 Готовые сборки продаются под серией **TITAN**, бренд магазина — **PLAYZONE SPb**.
 
+**Живая демо-версия:** https://sitecraft-studio.github.io/titan-pc/
+
 > Демонстрационный проект. Цены, наличие, отзывы и оформление заказа имитируются.
 > Платёжный шлюз и backend отсутствуют — заказ не отправляется на сервер.
 
@@ -45,8 +47,20 @@ npm run dev
 ```bash
 npm run typecheck   # проверка типов
 npm run lint        # ESLint
-npm run build       # production-сборка
-npm run start       # запуск production-сборки
+npm run build       # статическая сборка в out/
+npm run start       # локальный просмотр out/ на localhost:3000
+```
+
+Проект собирается в статический экспорт (`output: "export"`), поэтому его можно
+разместить на любом CDN или статическом хостинге. Для GitHub Pages проект
+использует `basePath=/titan-pc` — он задаётся переменной окружения при сборке:
+
+```bash
+# Windows PowerShell
+$env:NEXT_PUBLIC_BASE_PATH="/titan-pc"
+$env:NEXT_PUBLIC_SITE_URL="https://sitecraft-studio.github.io/titan-pc"
+npm run build
+npm run start
 ```
 
 Требования: Node.js 18.17+ (проверено на Node 22/26), npm 9+.
@@ -59,13 +73,14 @@ titan-pc/
 │  ├─ fonts/                  # Manrope + Unbounded (variable TTF)
 │  ├─ images/products/        # 37 WebP-изображений товаров + hero и сборка
 │  └─ og-image.jpg            # Open Graph 1200×630
-├─ scripts/                   # Sharp-скрипты обработки и контакт-листов
+├─ .github/workflows/         # деплой на GitHub Pages
+├─ scripts/                   # Sharp-скрипты и локальный preview статики
 ├─ src/
 │  ├─ app/                    # маршруты App Router, metadata, sitemap, robots
 │  ├─ components/
 │  │  ├─ builder/             # шаги, выбор деталей, сводка, пресеты
 │  │  ├─ cart/                # клиентская корзина
-│  │  ├─ catalog/             # фильтры, тулбар, пагинация
+│  │  ├─ catalog/             # клиентские фильтры, тулбар, пагинация
 │  │  ├─ checkout/            # форма оформления
 │  │  ├─ home/                # секции главной
 │  │  ├─ layout/              # header, footer, поиск, drawer корзины
@@ -84,8 +99,8 @@ titan-pc/
 - 40 товаров: 6 готовых ПК TITAN, комплектующие и периферия.
 - Категории: готовые ПК, GPU, CPU, материнские платы, RAM, SSD, БП, корпуса,
   охлаждение, мониторы, периферия.
-- Фильтры читаются из `searchParams` на сервере, поэтому состояние каталога
-  сохраняется в ссылке и работает при перезагрузке.
+- Фильтры читаются из query-параметров на клиенте, поэтому состояние каталога
+  сохраняется в ссылке, работает при перезагрузке и не требует сервера.
 - Характеристики для фильтрации (`socket`, `memoryType`, `formFactor`,
   `lengthMm`, `capacityGb`, `wattage`) лежат в объектах товаров.
 
@@ -105,6 +120,19 @@ titan-pc/
   поддержка сокета кулером, теплопакет, мощность БП.
 - Ошибки блокируют добавление сборки в корзину, предупреждения — нет.
 - Сборка, кабель-менеджмент и 48-часовой тест отображаются как включённые в цену.
+
+## Деплой
+
+Проект автоматически публикуется на **GitHub Pages** через
+`.github/workflows/deploy.yml`:
+
+1. Push в `main` запускает `npm ci` и `npm run build` с
+   `NEXT_PUBLIC_BASE_PATH=/titan-pc`.
+2. Готовая папка `out/` загружается как Pages-артефакт.
+3. Источник GitHub Pages — **GitHub Actions** (Settings → Pages).
+
+Для собственного домена уберите `basePath` (или задайте свой) и переопределите
+`NEXT_PUBLIC_SITE_URL` при сборке.
 
 ## SEO и доступность
 
@@ -147,11 +175,12 @@ titan-pc/
 4. Загрузить официальные фото и атрибуции.
 5. Добавить юридические документы и cookie-баннер.
 6. Подключить аналитику и мониторинг ошибок.
-7. Настроить CI (typecheck, lint, build) и деплой на Vercel.
+7. Настроить кастомный домен, аналитику и мониторинг ошибок.
 
-## Репозиторий
+## Ссылки
 
-`https://github.com/sitecraft-studio/titan-pc`
+- **Демо:** https://sitecraft-studio.github.io/titan-pc/
+- **Репозиторий:** https://github.com/sitecraft-studio/titan-pc
 
 ---
 

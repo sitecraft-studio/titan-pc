@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 import { SearchDialog } from "@/components/layout/search-dialog";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const manrope = localFont({
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/og-image.jpg",
+        url: absoluteUrl("/og-image.jpg"),
         width: 1200,
         height: 630,
         alt: "PLAYZONE SPb — игровые компьютеры TITAN",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.legalName} — игровые компьютеры TITAN`,
     description: siteConfig.description,
-    images: ["/og-image.jpg"],
+    images: [absoluteUrl("/og-image.jpg")],
   },
   robots: {
     index: true,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
 };
 

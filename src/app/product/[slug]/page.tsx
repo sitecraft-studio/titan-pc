@@ -16,7 +16,7 @@ import {
   getSimilarProducts,
 } from "@/data/products";
 import { categoryMap } from "@/lib/categories";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 interface ProductPageProps {
   params: { slug: string };
@@ -34,14 +34,21 @@ export function generateMetadata({ params }: ProductPageProps): Metadata {
     title: product.name,
     description: product.shortDescription,
     alternates: {
-      canonical: `/product/${product.slug}`,
+      canonical: absoluteUrl(`/product/${product.slug}`),
     },
     openGraph: {
       type: "website",
       title: `${product.name} — ${siteConfig.legalName}`,
       description: product.shortDescription,
-      url: `/product/${product.slug}`,
-      images: [{ url: product.image, width: 1200, height: 900, alt: product.name }],
+      url: absoluteUrl(`/product/${product.slug}`),
+      images: [
+        {
+          url: absoluteUrl(product.image),
+          width: 1200,
+          height: 900,
+          alt: product.name,
+        },
+      ],
     },
   };
 }
@@ -52,14 +59,14 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   const category = categoryMap[product.category];
   const similar = getSimilarProducts(product, 4);
-  const productUrl = `${siteConfig.url}/product/${product.slug}`;
+  const productUrl = absoluteUrl(`/product/${product.slug}`);
 
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.shortDescription,
-    image: `${siteConfig.url}${product.image}`,
+    image: absoluteUrl(product.image),
     sku: product.id,
     brand: { "@type": "Brand", name: product.brand },
     category: category.name,

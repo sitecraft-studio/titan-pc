@@ -9,12 +9,12 @@ import { BrandsMarquee } from "@/components/home/brands-marquee";
 import { ServiceSection } from "@/components/home/service-section";
 import { ContactCta } from "@/components/home/contact-cta";
 import { getHitProducts } from "@/data/products";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `${siteConfig.legalName} — игровые компьютеры TITAN и комплектующие`,
   description: siteConfig.description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: absoluteUrl("/") },
 };
 
 export default function HomePage() {
